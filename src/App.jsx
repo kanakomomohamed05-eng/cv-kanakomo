@@ -358,6 +358,7 @@ export default function App() {
               MK
             </span>
             <span className="hidden sm:inline">Mohamed Kanakomo</span>
+            <span className="hidden sm:inline">Informaticiens</span>
           </a>
 
           {/* Liens Desktop */}
