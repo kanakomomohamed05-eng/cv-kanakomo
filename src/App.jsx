@@ -848,10 +848,16 @@ export default function App() {
             </div>
 
             {/* Bottom Cover Action */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-offwhite/15 pl-3">
-              <span className="font-mono text-[10px] text-paper/60 uppercase">
-                Faites défiler ou cliquez pour feuilleter
-              </span>
+            <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 pt-4 border-t border-offwhite/15 pl-3">
+              <button
+                type="button"
+                onClick={() => setChatOpen(true)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 font-mono text-[10px] text-paper/90 transition-colors"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot-active" />
+                <Bot className="w-3.5 h-3.5 text-signal" />
+                <span>Poser une question à l’IA</span>
+              </button>
               <button
                 type="button"
                 onClick={goNext}
@@ -2054,22 +2060,22 @@ export default function App() {
     <div
       ref={rootRef}
       onWheel={handleBookWheel}
-      className="relative h-[100dvh] w-full bg-[#141417] text-offwhite flex flex-col justify-between overflow-hidden select-none"
+      className="relative h-[100dvh] w-full bg-[#0d0e12] text-offwhite flex flex-col justify-between overflow-hidden select-none"
     >
       {/* Overlay de bruit CSS global à 0.05 d'opacité */}
       <div className="noise-overlay" aria-hidden="true" />
 
-      {/* Halo subtil d'ambiance atelier */}
+      {/* Halo subtil d'ambiance atelier haut de gamme */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(37,99,235,0.18),transparent_60%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_50%_15%,rgba(37,99,235,0.22),transparent_58%),radial-gradient(ellipse_at_85%_85%,rgba(37,99,235,0.12),transparent_50%)]"
       />
 
-      {/* A. NAVBAR FLOTTANTE — Signature Responsive Mobile / Tablette / Desktop */}
-      <header className="relative z-30 px-2.5 sm:px-4 pt-2.5 sm:pt-3 pb-1.5 flex justify-center shrink-0 no-print">
+      {/* A. NAVBAR FLOTTANTE — Fine & Élégante pour laisser un maximum de hauteur au livre */}
+      <header className="relative z-30 px-2.5 sm:px-4 pt-2 pb-1 flex justify-center shrink-0 no-print">
         <nav
           aria-label="Barre de contrôle du livre"
-          className="flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-ink/85 backdrop-blur-xl border border-offwhite/15 shadow-2xl max-w-6xl w-full"
+          className="flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-4 py-1.5 rounded-full bg-ink/85 backdrop-blur-xl border border-offwhite/15 shadow-2xl max-w-[1400px] w-full"
         >
           <button
             type="button"
@@ -2193,20 +2199,20 @@ export default function App() {
         </nav>
       </header>
 
-      {/* B. SCÈNE 3D DU LIVRE FEUILLETABLE — 100% ADAPTATIVE MOBILE / TABLETTE / WINDOWS */}
-      <main className="relative z-20 flex-1 min-h-0 flex items-center justify-center px-2.5 sm:px-5 lg:px-8 py-1.5 sm:py-2">
+      {/* B. SCÈNE 3D DU LIVRE GRAND FORMAT — HAUTEUR MAXIMISÉE SUR TOUS LES ÉCRANS */}
+      <main className="relative z-20 flex-1 min-h-0 flex items-center justify-center px-2 sm:px-4 lg:px-6 py-1 sm:py-1.5">
         {/* Bouton Précédent flottant (Tablette & Desktop) */}
         <button
           type="button"
           onClick={goPrev}
           disabled={!canGoPrev}
           aria-label="Page précédente"
-          className="hidden md:inline-flex items-center justify-center w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-ink/85 hover:bg-signal border border-offwhite/15 text-offwhite mr-3 lg:mr-5 transition-all disabled:opacity-25 disabled:pointer-events-none btn-magnetic shrink-0 no-print"
+          className="hidden md:inline-flex items-center justify-center w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-ink/85 hover:bg-signal border border-offwhite/15 text-offwhite mr-2.5 lg:mr-4 transition-all disabled:opacity-25 disabled:pointer-events-none btn-magnetic shrink-0 no-print"
         >
           <ChevronLeft className="w-5 h-5 lg:w-6 lg:h-6" />
         </button>
 
-        {/* Conteneur 3D Perspective du Livre */}
+        {/* Conteneur 3D Perspective du Livre Grand Format */}
         <div
           ref={bookRef}
           onTouchStart={(e) => {
@@ -2220,10 +2226,10 @@ export default function App() {
             else if (deltaX > 45) goPrev();
           }}
           className={`book-stage relative w-full h-full flex items-center justify-center transition-all duration-500 ${
-            isSpreadView ? 'max-w-[1160px] xl:max-w-[1240px]' : 'max-w-[620px]'
+            isSpreadView ? 'max-w-[1320px] xl:max-w-[1400px]' : 'max-w-[680px]'
           }`}
         >
-          <div className="book-shell relative w-full h-full max-h-[780px] rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] overflow-hidden bg-ink flex flex-col">
+          <div className="book-shell relative w-full h-full max-h-[920px] rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] overflow-hidden bg-ink flex flex-col">
             {/* Barre de progression fine en haut du livre */}
             <div className="h-[3px] w-full bg-offwhite/10 shrink-0 no-print" aria-hidden="true">
               <div
@@ -2612,22 +2618,23 @@ export default function App() {
         </div>
       )}
 
-      {/* E. PANNEAU ASSISTANT IA SOUTENANCE (ouvert depuis la barre de contrôle) */}
+      {/* E. PANNEAU ASSISTANT IA SOUTENANCE — DESIGN PRO & RÉPONSES INSTANTANÉES */}
       {chatOpen && (
         <div className="fixed bottom-16 right-3 sm:right-5 z-40 no-print">
           <section
             aria-label="Assistant IA du CV de Mohamed Kanakomo"
-            className="w-[calc(100vw-1.5rem)] sm:w-[390px] max-h-[70dvh] flex flex-col bg-offwhite text-ink border border-ink/15 rounded-[2rem] shadow-2xl overflow-hidden"
+            className="w-[calc(100vw-1.5rem)] sm:w-[420px] max-h-[76dvh] flex flex-col bg-offwhite text-ink border border-signal/35 rounded-[2rem] shadow-[0_30px_80px_-15px_rgba(0,0,0,0.75)] overflow-hidden"
           >
-            <div className="bg-ink text-offwhite px-5 py-3.5 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-signal text-offwhite shrink-0">
+            <div className="bg-ink text-offwhite px-5 py-4 flex items-center justify-between gap-3 border-b border-offwhite/10">
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-signal text-offwhite shrink-0 shadow-md shadow-signal/40">
                   <Bot className="w-4 h-4" />
+                  <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-ink" />
                 </span>
                 <div className="min-w-0">
                   <div className="font-sans font-bold text-sm truncate">Assistant CV · Soutenance</div>
-                  <div className="font-mono text-[10px] text-paper/70 uppercase truncate">
-                    Vercel AI SDK · AI Gateway
+                  <div className="font-mono text-[10px] text-emerald-400 uppercase tracking-wider truncate">
+                    En ligne · DEF · BAC · DUT 2 · L3 RSI
                   </div>
                 </div>
               </div>
@@ -2654,29 +2661,36 @@ export default function App() {
               </div>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-paper/45 min-h-[220px] book-scroll">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-paper/55 min-h-[240px] book-scroll">
               {chatMessages.length === 0 ? (
                 <div className="space-y-3">
-                  <div className="bg-offwhite rounded-[1.5rem] p-3.5 border border-ink/10 text-xs text-ink/85 leading-relaxed">
-                    Bonjour ! Je suis l&apos;assistant IA du livre-CV de <strong>Mohamed Kanakomo</strong>. Posez une
-                    question sur sa <strong>Licence 3 RSI</strong>, ses projets ou sa disponibilité.
+                  <div className="bg-offwhite rounded-[1.5rem] p-4 border border-ink/10 text-xs sm:text-sm text-ink/85 leading-relaxed shadow-sm">
+                    Bonjour ! Je suis l&apos;assistant IA officiel du livre-CV de <strong>Mohamed Kanakomo</strong>.
+                    Posez-moi une question sur ses diplômes (<strong>DEF, BAC, DUT 2, Licence 3 RSI</strong>), ses
+                    projets techniques ou ses coordonnées.
                   </div>
-                  <div className="flex flex-wrap gap-1.5">
-                    {[
-                      'Présente Mohamed en 30s',
-                      'Quels sont ses projets réseaux et SQL ?',
-                      'Atout de son double profil TSECO + RSI ?',
-                    ].map((suggestion) => (
-                      <button
-                        key={suggestion}
-                        type="button"
-                        disabled={isChatBusy}
-                        onClick={() => sendMessage({ text: suggestion })}
-                        className="text-left px-3 py-1.5 rounded-full bg-offwhite hover:bg-signal hover:text-offwhite border border-ink/10 text-xs transition-colors disabled:opacity-50"
-                      >
-                        {suggestion}
-                      </button>
-                    ))}
+                  <div className="space-y-1.5">
+                    <span className="block font-mono text-[10px] uppercase tracking-wider text-ink/55 px-1">
+                      Questions rapides
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {[
+                        'Présente Mohamed en 30s',
+                        'Quels sont ses diplômes (DEF, BAC, DUT 2, L3) ?',
+                        'Quels sont ses projets réseaux et SQL ?',
+                        'Comment le contacter ou télécharger le CV ?',
+                      ].map((suggestion) => (
+                        <button
+                          key={suggestion}
+                          type="button"
+                          disabled={isChatBusy}
+                          onClick={() => sendMessage({ text: suggestion })}
+                          className="text-left px-3 py-1.5 rounded-full bg-offwhite hover:bg-signal hover:text-offwhite border border-ink/10 text-xs font-medium transition-colors disabled:opacity-50 shadow-sm"
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
+                    </div>
                   </div>
                 </div>
               ) : (

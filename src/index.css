@@ -104,9 +104,10 @@
 .book-shell {
   transform-style: preserve-3d;
   box-shadow:
-    0 35px 80px -20px rgba(0, 0, 0, 0.65),
-    0 15px 30px -10px rgba(0, 0, 0, 0.45),
-    0 0 0 1px rgba(245, 243, 238, 0.08);
+    0 42px 96px -22px rgba(0, 0, 0, 0.78),
+    0 18px 36px -12px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(245, 243, 238, 0.14),
+    0 0 60px -20px rgba(37, 99, 235, 0.22);
 }
 
 /* Realistic spine crease shadows for double-page spread */
