@@ -104,3 +104,17 @@
 .pulse-dot-active {
   animation: pulseDot 2s ease-in-out infinite;
 }
+
+/* Clean print formatting for academic jury / CV export */
+@media print {
+  .noise-overlay,
+  header {
+    display: none !important;
+  }
+
+  section {
+    break-inside: avoid-page;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+}
