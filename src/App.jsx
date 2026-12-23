@@ -53,6 +53,10 @@ import {
   Search,
   Bookmark,
   Share2,
+  UserPlus,
+  QrCode,
+  ClipboardCheck,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 // Coordonnées et liens configurables en un seul endroit
@@ -281,6 +285,51 @@ const TARGET_ROLES = [
   },
 ];
 
+const MATCH_CRITERIA = [
+  {
+    id: 'reseaux',
+    label: 'Réseaux, VLAN & TCP/IP',
+    weight: 92,
+    proof: 'Projet L3 RSI : IPv4/VLSM, VLAN 802.1Q, routage inter-VLAN, DHCP/DNS (Cisco Packet Tracer)',
+    page: 5,
+  },
+  {
+    id: 'sql',
+    label: 'Bases de données SQL & Merise',
+    weight: 90,
+    proof: 'Modélisation MCD/MLD/MPD, MySQL, requêtes préparées PHP/PDO, interface CRUD',
+    page: 6,
+  },
+  {
+    id: 'web',
+    label: 'Développement Web (React / JS)',
+    weight: 88,
+    proof: 'React 19, Tailwind CSS, GSAP 3, livre-portfolio 3D déployé sur Vercel',
+    page: 7,
+  },
+  {
+    id: 'systemes',
+    label: 'Systèmes Windows / Linux & Support',
+    weight: 86,
+    proof: 'Windows 10/11 & Server, Ubuntu/Debian, VirtualBox/VMware, support N1/N2',
+    page: 8,
+  },
+  {
+    id: 'gestion',
+    label: 'Gestion, Comptabilité & Excel KPI',
+    weight: 95,
+    proof: 'Bac TSECO + DUT 2 RSI + classeurs Excel automatisés (TCD, formules, reporting)',
+    page: 12,
+  },
+  {
+    id: 'creation',
+    label: 'Création Digitale & Communication',
+    weight: 90,
+    proof: 'Montage vidéo, design social media, storytelling & vulgarisation informatique',
+    page: 9,
+  },
+];
+
 // Calcul géométrique des sommets du radar SVG
 function getRadarPoint(index, total, ratio, centerX = 190, centerY = 165, maxRadius = 96) {
   const angle = (Math.PI * 2 * index) / total - Math.PI / 2;
@@ -374,6 +423,10 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [sharedToast, setSharedToast] = useState(false);
+  const [recruiterOpen, setRecruiterOpen] = useState(false);
+  const [recruiterTab, setRecruiterTab] = useState('match'); // 'match' | 'card'
+  const [selectedCriteria, setSelectedCriteria] = useState(['reseaux', 'sql', 'gestion']);
+  const [copiedSummary, setCopiedSummary] = useState(false);
   const [tocFilterBookmarks, setTocFilterBookmarks] = useState(false);
   const [bookmarks, setBookmarks] = useState(() => {
     try {
@@ -564,6 +617,59 @@ export default function App() {
     }
   }, [currentPage]);
 
+  // Téléchargement direct d'une carte de contact vCard (.vcf) compatible iOS / Android / Outlook
+  const handleDownloadVCard = useCallback(() => {
+    const vcard = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:Kanakomo;Mohamed;;;',
+      'FN:Mohamed Kanakomo',
+      'TITLE:Licence 3 RSI · DUT 2 · Dev Web & Création Digitale',
+      'ORG:Institut Technolab-ISTA Mopti',
+      `EMAIL;TYPE=INTERNET:${CONTACT_CONFIG.email}`,
+      'ADR;TYPE=WORK:;;Mopti / Sévaré;;;Mali',
+      'URL:https://www.cv-mohamedkanakomo.com',
+      `NOTE:Diplômes : DEF, BAC TSECO, DUT 2, Licence 3 RSI. GitHub : ${CONTACT_CONFIG.github}`,
+      'END:VCARD',
+    ].join('\r\n');
+
+    const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Mohamed_Kanakomo.vcf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, []);
+
+  const handleCopyRecruiterSummary = useCallback(async () => {
+    const summary = [
+      'MOHAMED KANAKOMO — Licence 3 RSI (Réseaux, Systèmes & Informatique de Gestion)',
+      'Diplômes : DEF (2020) · BAC TSECO (2024) · DUT 2 RSI (2026) · Licence 3 RSI (Technolab-ISTA Mopti)',
+      'Compétences : Réseaux (IPv4/VLSM, VLAN, Cisco), Systèmes (Windows/Linux), Dev Web & SQL (React, PHP/PDO, MySQL, Merise), Excel KPI & Création Digitale.',
+      'Disponibilité : Immédiate (Stage PFE / Emploi Junior — Mopti, Sévaré, Bamako, Télétravail)',
+      `Contact : ${CONTACT_CONFIG.email} | Portfolio : https://www.cv-mohamedkanakomo.com`,
+    ].join('\n');
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(summary);
+      }
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2400);
+    } catch {
+      setCopiedSummary(false);
+    }
+  }, []);
+
+  const matchScore = useMemo(() => {
+    if (selectedCriteria.length === 0) return 0;
+    const picked = MATCH_CRITERIA.filter((c) => selectedCriteria.includes(c.id));
+    const avg = picked.reduce((acc, item) => acc + item.weight, 0) / picked.length;
+    return Math.round(avg);
+  }, [selectedCriteria]);
+
   // Navigation au clavier (Flèches, Home, End, Ctrl+K, Escape)
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -598,6 +704,7 @@ export default function App() {
       } else if (e.key === 'Escape') {
         setTocOpen(false);
         setSearchOpen(false);
+        setRecruiterOpen(false);
         setChatOpen(false);
       }
     };
@@ -2175,6 +2282,16 @@ export default function App() {
 
             <button
               type="button"
+              onClick={() => setRecruiterOpen(true)}
+              title="Espace Recruteur : Simulateur d'adéquation, vCard & QR Code"
+              className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-offwhite/8 hover:bg-signal border border-signal/50 font-mono text-[10px] text-offwhite transition-colors"
+            >
+              <SlidersHorizontal className="w-3.5 h-3.5 text-signal group-hover:text-offwhite" />
+              <span className="hidden lg:inline">Recruteur</span>
+            </button>
+
+            <button
+              type="button"
               onClick={() => setTocOpen((prev) => !prev)}
               className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 font-mono text-[10px] text-paper/90 transition-colors"
             >
@@ -2604,6 +2721,201 @@ export default function App() {
               {searchResults.length === 0 && (
                 <div className="text-center py-6 font-mono text-xs text-ink/60">
                   Aucune page ne correspond à « {searchQuery} ».
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* D3. MODALE ESPACE RECRUTEUR : SIMULATEUR D'ADÉQUATION + VCARD + QR CODE */}
+      {recruiterOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 no-print"
+          onClick={() => setRecruiterOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-label="Espace Recruteur et Fiche Express CV"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl max-h-[86dvh] flex flex-col bg-offwhite text-ink rounded-[2rem] shadow-2xl border border-ink/15 overflow-hidden"
+          >
+            {/* Header */}
+            <div className="bg-ink text-offwhite px-5 py-4 flex items-center justify-between gap-3">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-signal font-bold">
+                  ESPACE RECRUTEUR &amp; JURY
+                </span>
+                <h2 className="font-sans font-bold text-base sm:text-lg text-offwhite mt-0.5">
+                  Simulateur de Match &amp; Carte vCard
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRecruiterOpen(false)}
+                aria-label="Fermer l'espace recruteur"
+                className="w-8 h-8 rounded-full border border-offwhite/20 hover:bg-offwhite/10 inline-flex items-center justify-center transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Onglets */}
+            <div className="flex gap-2 px-5 pt-4">
+              <button
+                type="button"
+                onClick={() => setRecruiterTab('match')}
+                className={`flex-1 py-2 rounded-full font-mono text-xs inline-flex items-center justify-center gap-1.5 transition-colors ${
+                  recruiterTab === 'match'
+                    ? 'bg-signal text-offwhite font-bold shadow-md'
+                    : 'bg-paper text-ink/75 hover:bg-paper/80'
+                }`}
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <span>Simulateur Poste</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setRecruiterTab('card')}
+                className={`flex-1 py-2 rounded-full font-mono text-xs inline-flex items-center justify-center gap-1.5 transition-colors ${
+                  recruiterTab === 'card'
+                    ? 'bg-signal text-offwhite font-bold shadow-md'
+                    : 'bg-paper text-ink/75 hover:bg-paper/80'
+                }`}
+              >
+                <QrCode className="w-3.5 h-3.5" />
+                <span>vCard &amp; QR Code</span>
+              </button>
+            </div>
+
+            {/* Corps */}
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 book-scroll">
+              {recruiterTab === 'match' ? (
+                <>
+                  <div className="bg-ink text-offwhite rounded-[1.5rem] p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <div className="font-mono text-[10px] uppercase text-paper/70">
+                        ADÉQUATION DU PROFIL MOHAMED KANAKOMO
+                      </div>
+                      <p className="text-xs text-paper/80 mt-1">
+                        Cochez vos critères clés pour évaluer l’alignement avec son parcours DEF · BAC · DUT 2 · L3 RSI.
+                      </p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <div className="font-mono text-3xl font-bold text-signal">{matchScore}%</div>
+                      <div className="font-mono text-[9px] uppercase text-emerald-400">
+                        {matchScore >= 85 ? 'MATCH FORT' : matchScore > 0 ? 'COMPATIBLE' : 'SÉLECTIONNEZ'}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {MATCH_CRITERIA.map((item) => {
+                      const active = selectedCriteria.includes(item.id);
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() =>
+                            setSelectedCriteria((prev) =>
+                              prev.includes(item.id) ? prev.filter((id) => id !== item.id) : [...prev, item.id]
+                            )
+                          }
+                          className={`px-3 py-1.5 rounded-full font-mono text-[11px] border transition-colors ${
+                            active
+                              ? 'bg-signal text-offwhite border-signal font-bold'
+                              : 'bg-paper text-ink/80 border-ink/10 hover:bg-paper/80'
+                          }`}
+                        >
+                          {active ? '✓ ' : '+ '}
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-ink/60">
+                      Preuves concrètes dans le livre
+                    </div>
+                    {MATCH_CRITERIA.filter((c) => selectedCriteria.includes(c.id)).map((c) => (
+                      <div
+                        key={c.id}
+                        className="flex items-start justify-between gap-3 bg-paper rounded-[1.25rem] p-3 border border-ink/10"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-sans font-bold text-xs text-ink">
+                            {c.label} <span className="font-mono text-signal">({c.weight}%)</span>
+                          </div>
+                          <p className="text-[11px] text-ink/75 mt-0.5 leading-snug">{c.proof}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            goToPage(c.page);
+                            setRecruiterOpen(false);
+                          }}
+                          className="px-2.5 py-1 rounded-full bg-offwhite hover:bg-signal hover:text-offwhite border border-ink/10 font-mono text-[10px] shrink-0 transition-colors"
+                        >
+                          P.{String(c.page).padStart(2, '0')} →
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <div className="space-y-4">
+                  <div className="bg-paper rounded-[1.5rem] p-4 border border-ink/10 flex flex-col sm:flex-row items-center gap-4">
+                    <div className="bg-white p-2.5 rounded-[1.25rem] border border-ink/10 shrink-0 shadow-sm">
+                      <img
+                        src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=4&data=https://www.cv-mohamedkanakomo.com"
+                        alt="QR Code vers le livre-CV de Mohamed Kanakomo"
+                        width="128"
+                        height="128"
+                        className="w-32 h-32 rounded-lg"
+                      />
+                    </div>
+                    <div className="text-center sm:text-left space-y-1.5">
+                      <span className="font-mono text-[10px] uppercase text-signal font-bold">
+                        PARTAGE INSTANTANÉ SOUTENANCE
+                      </span>
+                      <h3 className="font-sans font-bold text-base text-ink">Mohamed Kanakomo</h3>
+                      <p className="text-xs text-ink/75 leading-relaxed">
+                        Scannez ce QR Code pour ouvrir le livre-CV sur téléphone ou enregistrez la fiche contact
+                        directement dans votre répertoire.
+                      </p>
+                      <div className="font-mono text-[10px] text-ink/60">www.cv-mohamedkanakomo.com</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={handleDownloadVCard}
+                      className="btn-magnetic inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-signal text-offwhite font-semibold text-xs shadow-md"
+                    >
+                      <UserPlus className="w-4 h-4" />
+                      <span>Enregistrer Contact (.vcf)</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyRecruiterSummary}
+                      className="btn-magnetic inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full bg-ink text-offwhite font-semibold text-xs"
+                    >
+                      {copiedSummary ? (
+                        <>
+                          <Check className="w-4 h-4 text-emerald-400" />
+                          <span>Résumé CV copié !</span>
+                        </>
+                      ) : (
+                        <>
+                          <ClipboardCheck className="w-4 h-4 text-signal" />
+                          <span>Copier résumé CV texte</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
               )}
             </div>
