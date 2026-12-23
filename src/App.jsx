@@ -327,6 +327,8 @@ export default function App() {
     }),
   });
 
+  const isChatBusy = chatStatus === 'submitted' || chatStatus === 'streaming';
+
   useEffect(() => {
     if (chatOpen) {
       chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -1637,7 +1639,7 @@ export default function App() {
                         <button
                           key={suggestion}
                           type="button"
-                          disabled={chatStatus !== 'ready'}
+                          disabled={isChatBusy}
                           onClick={() => sendMessage({ text: suggestion })}
                           className="text-left px-3 py-1.5 rounded-full bg-offwhite hover:bg-signal hover:text-offwhite border border-ink/10 text-xs transition-colors disabled:opacity-50"
                         >
@@ -1665,7 +1667,7 @@ export default function App() {
                             : 'bg-offwhite text-ink border border-ink/10'
                         }`}
                       >
-                        {message.parts.map((part, idx) => {
+                        {(message.parts || []).map((part, idx) => {
                           if (part.type === 'text') {
                             return (
                               <div key={idx} className="whitespace-pre-wrap">
@@ -1746,7 +1748,7 @@ export default function App() {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
-                if (!chatInput.trim() || chatStatus !== 'ready') return;
+                if (!chatInput.trim() || isChatBusy) return;
                 sendMessage({ text: chatInput.trim() });
                 setChatInput('');
               }}
@@ -1756,13 +1758,13 @@ export default function App() {
                 type="text"
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                disabled={chatStatus !== 'ready'}
+                disabled={isChatBusy}
                 placeholder="Posez une question sur le CV..."
                 className="flex-1 px-4 py-2.5 rounded-full bg-paper/70 border border-ink/15 text-xs sm:text-sm text-ink focus:outline-none focus:border-signal disabled:opacity-60"
               />
               <button
                 type="submit"
-                disabled={chatStatus !== 'ready' || !chatInput.trim()}
+                disabled={isChatBusy || !chatInput.trim()}
                 aria-label="Envoyer la question à l'assistant IA"
                 className="btn-magnetic inline-flex items-center justify-center w-10 h-10 rounded-full bg-signal text-offwhite shrink-0 disabled:opacity-40"
               >

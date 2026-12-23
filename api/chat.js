@@ -174,7 +174,17 @@ export async function POST(request) {
   let outcome = 'success';
 
   try {
-    const body = await request.json();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      outcome = 'bad_request';
+      return Response.json(
+        { error: 'Corps de requête JSON invalide.' },
+        { status: 400 }
+      );
+    }
+
     const messages = Array.isArray(body?.messages) ? body.messages : null;
 
     if (!messages || messages.length === 0) {
@@ -185,8 +195,13 @@ export async function POST(request) {
       );
     }
 
+    // Sur Vercel (Fluid Compute), le jeton OIDC peut être fourni via l'en-tête
+    // x-vercel-oidc-token ou le contexte d'exécution @vercel/oidc, pas uniquement process.env.
     const hasGatewayAuth = Boolean(
-      process.env.AI_GATEWAY_API_KEY || process.env.VERCEL_OIDC_TOKEN
+      process.env.AI_GATEWAY_API_KEY ||
+        process.env.VERCEL_OIDC_TOKEN ||
+        request.headers.get('x-vercel-oidc-token') ||
+        process.env.VERCEL
     );
 
     if (!hasGatewayAuth) {
