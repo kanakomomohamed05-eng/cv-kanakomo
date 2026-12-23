@@ -45,6 +45,14 @@ import {
   HardDrive,
   Sliders,
   Play,
+  Pause,
+  Maximize2,
+  Minimize2,
+  Volume2,
+  VolumeX,
+  Search,
+  Bookmark,
+  Share2,
 } from 'lucide-react';
 
 // Coordonnées et liens configurables en un seul endroit
@@ -61,23 +69,23 @@ const CONTACT_CONFIG = {
 
 const TOTAL_PAGES = 15;
 
-// Index éditorial des 15 pages du livre
+// Index éditorial des 15 pages du livre + mots-clés de recherche rapide
 const BOOK_PAGES_META = [
-  { num: 1, act: 'COUVERTURE', title: 'Couverture — Monographie L3 RSI', short: 'Couverture', dark: true },
-  { num: 2, act: 'ACTE I · IDENTITÉ', title: 'Sommaire & Architecture du Livre', short: 'Sommaire', dark: false },
-  { num: 3, act: 'ACTE I · IDENTITÉ', title: 'Manifeste & Parcours Personnel', short: 'À propos', dark: false },
-  { num: 4, act: 'ACTE I · IDENTITÉ', title: 'L’Équation RSI : Réseaux, Systèmes, Gestion', short: 'Piliers RSI', dark: true },
-  { num: 5, act: 'ACTE II · PROJETS', title: 'Projet 01 — Architecture Réseau & VLAN', short: 'Réseaux', dark: false },
-  { num: 6, act: 'ACTE II · PROJETS', title: 'Projet 02 — Application Web & Merise/SQL', short: 'Web & SQL', dark: false },
-  { num: 7, act: 'ACTE II · PROJETS', title: 'Projet 03 — Front-End React & Pilotage Excel', short: 'React & Excel', dark: false },
-  { num: 8, act: 'ACTE II · PROJETS', title: 'Projet 04 — Systèmes, Virtualisation & Support', short: 'Systèmes IT', dark: true },
-  { num: 9, act: 'ACTE II · PROJETS', title: 'Projet 05 — Création Digitale & Vulgarisation', short: 'Création', dark: false },
-  { num: 10, act: 'ACTE III · MAÎTRISE', title: 'Tableau de Bord — Radar de Compétences', short: 'Radar', dark: true },
-  { num: 11, act: 'ACTE III · MAÎTRISE', title: 'Stack Technique & Matrice des Outils', short: 'Stack & Outils', dark: false },
-  { num: 12, act: 'ACTE III · MAÎTRISE', title: 'Fondations Académiques & Diplômes', short: 'Formation', dark: true },
-  { num: 13, act: 'ACTE IV · HORIZON', title: 'Savoir-être, Langues & Veille Tech', short: 'Soft Skills', dark: false },
-  { num: 14, act: 'ACTE IV · HORIZON', title: 'Postes Ciblés & Valeur Recruteur', short: 'Objectifs', dark: false },
-  { num: 15, act: 'ACTE IV · HORIZON', title: 'Contact Direct & Quatrième de Couverture', short: 'Contact', dark: true },
+  { num: 1, act: 'COUVERTURE', title: 'Couverture — Monographie L3 RSI', short: 'Couverture', dark: true, keywords: 'couverture mohamed kanakomo licence 3 rsi dut2 bac def mopti sevare' },
+  { num: 2, act: 'ACTE I · IDENTITÉ', title: 'Sommaire & Architecture du Livre', short: 'Sommaire', dark: false, keywords: 'sommaire index chapitres pages actes navigation' },
+  { num: 3, act: 'ACTE I · IDENTITÉ', title: 'Manifeste & Parcours Personnel', short: 'À propos', dark: false, keywords: 'a propos manifeste identite technolab ista tseco bac dut2 mopti sevare mobilite' },
+  { num: 4, act: 'ACTE I · IDENTITÉ', title: 'L’Équation RSI : Réseaux, Systèmes, Gestion', short: 'Piliers RSI', dark: true, keywords: 'rsi reseaux systemes informatique gestion piliers couche infrastructure' },
+  { num: 5, act: 'ACTE II · PROJETS', title: 'Projet 01 — Architecture Réseau & VLAN', short: 'Réseaux', dark: false, keywords: 'reseau cisco packet tracer vlan 802.1q ipv4 vlsm dhcp dns routage topologie' },
+  { num: 6, act: 'ACTE II · PROJETS', title: 'Projet 02 — Application Web & Merise/SQL', short: 'Web & SQL', dark: false, keywords: 'merise mcd mld mpd mysql sql php pdo crud base de donnees sgbd' },
+  { num: 7, act: 'ACTE II · PROJETS', title: 'Projet 03 — Front-End React & Pilotage Excel', short: 'React & Excel', dark: false, keywords: 'react tailwind gsap frontend excel tcd kpi tableau de bord vercel' },
+  { num: 8, act: 'ACTE II · PROJETS', title: 'Projet 04 — Systèmes, Virtualisation & Support', short: 'Systèmes IT', dark: true, keywords: 'windows server linux ubuntu debian virtualbox vmware support n1 n2 maintenance' },
+  { num: 9, act: 'ACTE II · PROJETS', title: 'Projet 05 — Création Digitale & Vulgarisation', short: 'Création', dark: false, keywords: 'creation contenu montage video design storytelling vulgarisation youtube' },
+  { num: 10, act: 'ACTE III · MAÎTRISE', title: 'Tableau de Bord — Radar de Compétences', short: 'Radar', dark: true, keywords: 'radar competences scores tcp ip linux web sql gestion bureautique' },
+  { num: 11, act: 'ACTE III · MAÎTRISE', title: 'Stack Technique & Matrice des Outils', short: 'Stack & Outils', dark: false, keywords: 'stack outils matrice vscode phpmyadmin looping git github office' },
+  { num: 12, act: 'ACTE III · MAÎTRISE', title: 'Diplômes : DEF, BAC, DUT 2 & Licence 3 RSI', short: 'Diplômes', dark: true, keywords: 'diplome diplomes formation def bac baccalaureat tseco dut dut2 licence 3 rsi technolab ista lycee hamadoun dicko' },
+  { num: 13, act: 'ACTE IV · HORIZON', title: 'Savoir-être, Langues & Veille Tech', short: 'Soft Skills', dark: false, keywords: 'savoir etre soft skills langues francais bambara anglais veille cybersecurite ia' },
+  { num: 14, act: 'ACTE IV · HORIZON', title: 'Postes Ciblés & Valeur Recruteur', short: 'Objectifs', dark: false, keywords: 'postes stage pfe emploi junior recruteur objectifs cv pdf' },
+  { num: 15, act: 'ACTE IV · HORIZON', title: 'Contact Direct & Quatrième de Couverture', short: 'Contact', dark: true, keywords: 'contact email message formulaire github linkedin youtube imprimer' },
 ];
 
 const RSI_PILLARS = [
@@ -200,30 +208,43 @@ const TOOL_MATRIX = [
 
 const FORMATIONS = [
   {
-    year: '2025 – 2027 (En cours · L3)',
-    degree: 'Licence en Réseaux et Systèmes Informatiques de Gestion (RSI)',
+    code: 'L3 RSI',
+    year: '2025 – 2027 (En cours)',
+    degree: 'Licence 3 en Réseaux et Systèmes Informatiques de Gestion (RSI)',
     school: 'Institut Technolab-ISTA — Antenne de Mopti',
     badge: 'SOUTENANCE LICENCE 3',
     details:
-      'Formation pluridisciplinaire alliant administration réseaux, systèmes informatiques, développement applicatif, bases de données et management des SI.',
+      'Spécialisation avancée en administration réseaux, systèmes informatiques, développement applicatif, bases de données et management des systèmes d’information.',
     modules: ['Réseaux & TCP/IP', 'Windows / Linux', 'Merise & SQL', 'Dev Web', 'SI de Gestion'],
   },
   {
+    code: 'DUT 2',
+    year: '2026',
+    degree: 'Diplôme Universitaire de Technologie (DUT 2) — Option RSI',
+    school: 'Institut Technolab-ISTA — Antenne de Mopti',
+    badge: 'DIPLÔME BAC+2 · TECHNIQUE',
+    details:
+      'Validation complète du premier cycle technologique supérieur : architectures réseaux locales, systèmes d’exploitation, programmation web, bases relationnelles et informatique de gestion.',
+    modules: ['VLAN & Routage', 'Administration Systèmes', 'Algorithmique & PHP', 'SGBD MySQL', 'Gestion SI'],
+  },
+  {
+    code: 'BAC',
     year: '2024',
     degree: 'Baccalauréat — Terminale Sciences Économiques (TSECO)',
     school: 'Lycée Hamadoun Dicko de Sévaré',
-    badge: 'GESTION & ÉCONOMIE',
+    badge: 'DIPLÔME D’ÉTAT · ÉCONOMIE',
     details:
-      'Solides bases en économie générale, gestion d’entreprise, comptabilité et mathématiques financières pour concevoir des outils adaptés aux entreprises.',
-    modules: ['Comptabilité Générale', 'Économie d’Entreprise', 'Maths Appliquées'],
+      'Solides bases en économie générale, gestion d’entreprise, comptabilité et mathématiques financières pour concevoir des outils informatiques adaptés aux réalités économiques.',
+    modules: ['Comptabilité Générale', 'Économie d’Entreprise', 'Maths Appliquées', 'Analyse Quantitative'],
   },
   {
+    code: 'DEF',
     year: '2020',
     degree: 'Diplôme d’Études Fondamentales (DEF)',
     school: 'Enseignement Fondamental — Sévaré / Mopti, Mali',
     badge: 'SOCLE FONDAMENTAL',
     details:
-      'Parcours scolaire général validé avec rigueur et orientation vers les sciences économiques et les technologies numériques.',
+      'Parcours scolaire fondamental validé avec sérieux, ouvrant l’orientation vers les sciences économiques et les technologies numériques.',
     modules: ['Culture Scientifique', 'Expression Française', 'Méthodologie'],
   },
 ];
@@ -283,10 +304,57 @@ function spreadToPages(spreadIdx) {
   return [left, left + 1];
 }
 
+// Effet sonore subtil de page tournée synthétisé via Web Audio API (0 dépendance)
+function playPageTurnSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const duration = 0.14;
+    const sampleRate = ctx.sampleRate;
+    const buffer = ctx.createBuffer(1, Math.floor(sampleRate * duration), sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i++) {
+      const env = Math.sin((Math.PI * i) / data.length);
+      data[i] = (Math.random() * 2 - 1) * env * 0.16;
+    }
+    const source = ctx.createBufferSource();
+    source.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1400, ctx.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(650, ctx.currentTime + duration);
+    filter.Q.value = 1.2;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.04);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    source.start();
+    source.onended = () => ctx.close().catch(() => {});
+  } catch {
+    // Ignore si l'audio est bloqué par le navigateur
+  }
+}
+
+function getInitialPageFromHash() {
+  if (typeof window === 'undefined') return 1;
+  const match = window.location.hash.match(/^#page-(\d+)$/);
+  if (!match) return 1;
+  const num = Number(match[1]);
+  return num >= 1 && num <= TOTAL_PAGES ? num : 1;
+}
+
 export default function App() {
   const rootRef = useRef(null);
   const bookRef = useRef(null);
   const chatEndRef = useRef(null);
+  const searchInputRef = useRef(null);
   const touchStartX = useRef(null);
   const wheelLockRef = useRef(false);
 
@@ -295,14 +363,32 @@ export default function App() {
     typeof window !== 'undefined' ? window.innerWidth >= 1024 : true
   );
   const [viewMode, setViewMode] = useState('spread'); // 'spread' | 'single'
-  const [currentPage, setCurrentPage] = useState(1); // 1..15
+  const [currentPage, setCurrentPage] = useState(getInitialPageFromHash); // 1..15
   const [flipState, setFlipState] = useState(null); // { dir: 'next' | 'prev', key: number }
   const [tocOpen, setTocOpen] = useState(false);
+
+  // Nouvelles fonctionnalités pro du livre
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [sharedToast, setSharedToast] = useState(false);
+  const [tocFilterBookmarks, setTocFilterBookmarks] = useState(false);
+  const [bookmarks, setBookmarks] = useState(() => {
+    try {
+      const saved = localStorage.getItem('cv-book-bookmarks');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
 
   // États interactifs internes aux pages
   const [imgError, setImgError] = useState(false);
   const [activeVlanIdx, setActiveVlanIdx] = useState(0);
   const [activeSkillIdx, setActiveSkillIdx] = useState(0);
+  const [activeDiplomaIdx, setActiveDiplomaIdx] = useState(0);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -353,15 +439,19 @@ export default function App() {
   const canGoPrev = effectiveMode === 'single' ? currentPage > 1 : currentSpread > 0;
   const canGoNext = effectiveMode === 'single' ? currentPage < TOTAL_PAGES : currentSpread < 7;
 
-  const triggerFlip = useCallback((targetPage, explicitDir) => {
-    const clamped = Math.max(1, Math.min(TOTAL_PAGES, targetPage));
-    setCurrentPage((prev) => {
-      if (clamped === prev) return prev;
-      const dir = explicitDir || (clamped > prev ? 'next' : 'prev');
-      setFlipState({ dir, key: Date.now() });
-      return clamped;
-    });
-  }, []);
+  const triggerFlip = useCallback(
+    (targetPage, explicitDir) => {
+      const clamped = Math.max(1, Math.min(TOTAL_PAGES, targetPage));
+      setCurrentPage((prev) => {
+        if (clamped === prev) return prev;
+        const dir = explicitDir || (clamped > prev ? 'next' : 'prev');
+        setFlipState({ dir, key: Date.now() });
+        if (soundEnabled) playPageTurnSound();
+        return clamped;
+      });
+    },
+    [soundEnabled]
+  );
 
   const goNext = useCallback(() => {
     if (effectiveMode === 'single') {
@@ -400,25 +490,114 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [flipState]);
 
-  // Navigation au clavier (Flèches, Home, End, Escape)
+  // Synchronisation URL hash (#page-N) pour partage direct
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      window.history.replaceState(null, '', `#page-${currentPage}`);
+    }
+  }, [currentPage]);
+
+  // Sauvegarde locale des marque-pages
+  useEffect(() => {
+    try {
+      localStorage.setItem('cv-book-bookmarks', JSON.stringify(bookmarks));
+    } catch {
+      // Ignore si localStorage indisponible
+    }
+  }, [bookmarks]);
+
+  // Mode Présentation Automatique (Auto-Flip toutes les 7 secondes)
+  useEffect(() => {
+    if (!autoPlay) return undefined;
+    const id = setInterval(() => {
+      if (canGoNext) {
+        goNext();
+      } else {
+        setAutoPlay(false);
+      }
+    }, 7000);
+    return () => clearInterval(id);
+  }, [autoPlay, canGoNext, goNext]);
+
+  // Suivi de l'état Plein Écran
+  useEffect(() => {
+    const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  // Focus automatique sur le champ de recherche
+  useEffect(() => {
+    if (searchOpen) {
+      setTimeout(() => searchInputRef.current?.focus(), 60);
+    }
+  }, [searchOpen]);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch {
+      // Plein écran non supporté
+    }
+  }, []);
+
+  const toggleBookmark = useCallback((pageNum) => {
+    setBookmarks((prev) =>
+      prev.includes(pageNum) ? prev.filter((p) => p !== pageNum) : [...prev, pageNum].sort((a, b) => a - b)
+    );
+  }, []);
+
+  const handleSharePage = useCallback(async () => {
+    try {
+      const url = `${window.location.origin}${window.location.pathname}#page-${currentPage}`;
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      }
+      setSharedToast(true);
+      setTimeout(() => setSharedToast(false), 2400);
+    } catch {
+      setSharedToast(false);
+    }
+  }, [currentPage]);
+
+  // Navigation au clavier (Flèches, Home, End, Ctrl+K, Escape)
   useEffect(() => {
     const onKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+        return;
+      }
       const tag = e.target?.tagName?.toLowerCase();
-      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+        if (e.key === 'Escape') {
+          setSearchOpen(false);
+        }
+        return;
+      }
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
         e.preventDefault();
+        setAutoPlay(false);
         goNext();
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
         e.preventDefault();
+        setAutoPlay(false);
         goPrev();
       } else if (e.key === 'Home') {
         e.preventDefault();
+        setAutoPlay(false);
         goToPage(1);
       } else if (e.key === 'End') {
         e.preventDefault();
+        setAutoPlay(false);
         goToPage(TOTAL_PAGES);
       } else if (e.key === 'Escape') {
         setTocOpen(false);
+        setSearchOpen(false);
         setChatOpen(false);
       }
     };
@@ -503,10 +682,24 @@ export default function App() {
 
   const activeSkill = RADAR_SKILLS[activeSkillIdx];
   const activeVlan = NETWORK_VLANS[activeVlanIdx];
+  const activeDiploma = FORMATIONS[activeDiplomaIdx];
+
+  const searchResults = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return BOOK_PAGES_META;
+    return BOOK_PAGES_META.filter(
+      (m) =>
+        m.title.toLowerCase().includes(q) ||
+        m.act.toLowerCase().includes(q) ||
+        m.keywords.toLowerCase().includes(q) ||
+        String(m.num) === q
+    );
+  }, [searchQuery]);
 
   // En-tête et pied de folio standardisés pour chaque page intérieure (pages 02 à 15)
   const renderPageChrome = (pageNum, isDark, children) => {
     const meta = BOOK_PAGES_META[pageNum - 1];
+    const isBookmarked = bookmarks.includes(pageNum);
     return (
       <div
         className={`relative h-full w-full flex flex-col justify-between p-5 sm:p-7 lg:p-8 overflow-y-auto ${
@@ -522,9 +715,26 @@ export default function App() {
           }`}
         >
           <span className="truncate">{meta.act}</span>
-          <span className="text-signal font-bold shrink-0">
-            FOLIO {String(pageNum).padStart(2, '0')} / {TOTAL_PAGES}
-          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => toggleBookmark(pageNum)}
+              title={isBookmarked ? 'Retirer des marque-pages' : 'Ajouter aux marque-pages'}
+              aria-label={isBookmarked ? 'Retirer des marque-pages' : 'Ajouter aux marque-pages'}
+              className={`inline-flex items-center justify-center w-6 h-6 rounded-full transition-colors no-print ${
+                isBookmarked
+                  ? 'bg-signal text-offwhite'
+                  : isDark
+                  ? 'hover:bg-offwhite/10 text-paper/60'
+                  : 'hover:bg-paper text-ink/50'
+              }`}
+            >
+              <Bookmark className={`w-3 h-3 ${isBookmarked ? 'fill-current' : ''}`} />
+            </button>
+            <span className="text-signal font-bold">
+              FOLIO {String(pageNum).padStart(2, '0')} / {TOTAL_PAGES}
+            </span>
+          </div>
         </div>
 
         {/* Contenu principal de la page */}
@@ -629,7 +839,7 @@ export default function App() {
 
               {/* Stats bande */}
               <div className="page-anim mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 rounded-full bg-offwhite/5 border border-offwhite/15 font-mono text-[10px] text-paper/85">
-                <span>Technolab-ISTA Mopti</span>
+                <span>DEF · BAC · DUT 2 · L3 RSI</span>
                 <span className="text-signal">|</span>
                 <span>5 Projets Clés</span>
                 <span className="text-signal">|</span>
@@ -739,10 +949,10 @@ export default function App() {
 
             <div className="page-anim space-y-3 text-xs sm:text-sm text-ink/85 leading-relaxed">
               <p>
-                Étudiant en troisième année de{' '}
-                <strong className="text-ink">Licence en Réseaux et Systèmes Informatiques de Gestion (RSI)</strong> à
-                l’Institut <strong className="text-ink">Technolab-ISTA (antenne de Mopti)</strong>, je suis basé entre
-                Mopti et Sévaré.
+                Diplômé du <strong className="text-ink">DEF</strong>, du <strong className="text-ink">Baccalauréat TSECO</strong>{' '}
+                (Lycée Hamadoun Dicko de Sévaré) et du <strong className="text-ink">DUT 2 RSI</strong>, je poursuis en{' '}
+                <strong className="text-ink">Licence 3 Réseaux et Systèmes Informatiques de Gestion (RSI)</strong> à
+                l’Institut <strong className="text-ink">Technolab-ISTA (antenne de Mopti)</strong>.
               </p>
               <p>
                 Issu d’un Baccalauréat en <strong className="text-ink">Sciences Économiques (TSECO)</strong> obtenu au
@@ -1429,53 +1639,91 @@ export default function App() {
         );
 
       // ================================================================
-      // PAGE 12 — FONDATIONS ACADÉMIQUES & DIPLÔMES (DARK)
+      // PAGE 12 — DIPLÔMES : DEF, BAC, DUT 2 & LICENCE 3 RSI (DARK)
       // ================================================================
       case 12:
         return renderPageChrome(
           12,
           true,
-          <div className="space-y-4">
-            <div className="page-anim">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-signal font-bold">
-                PARCOURS DIPLÔMANT
-              </span>
-              <h2 className="font-sans font-bold text-2xl sm:text-3xl text-offwhite mt-0.5">
-                Formation &amp; Diplômes
-              </h2>
+          <div className="space-y-3.5">
+            <div className="page-anim flex items-center justify-between gap-2">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-signal font-bold">
+                  PARCOURS DIPLÔMANT · 4 ÉTAPES
+                </span>
+                <h2 className="font-sans font-bold text-2xl sm:text-3xl text-offwhite mt-0.5">
+                  DEF · BAC · DUT 2 · L3 RSI
+                </h2>
+              </div>
+              <GraduationCap className="w-6 h-6 text-signal shrink-0" />
             </div>
 
-            <div className="space-y-3">
-              {FORMATIONS.map((item) => (
-                <div
-                  key={item.degree}
-                  className="page-anim bg-offwhite/5 border border-offwhite/12 rounded-[1.5rem] p-4"
+            {/* Frise interactive des 4 diplômes */}
+            <div className="page-anim grid grid-cols-4 gap-1.5">
+              {FORMATIONS.map((item, idx) => {
+                const isSelected = idx === activeDiplomaIdx;
+                return (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => setActiveDiplomaIdx(idx)}
+                    className={`px-2 py-2 rounded-[1rem] border text-center transition-all ${
+                      isSelected
+                        ? 'bg-signal text-offwhite border-signal shadow-lg shadow-signal/30'
+                        : 'bg-offwhite/5 text-paper/80 border-offwhite/12 hover:bg-offwhite/10'
+                    }`}
+                  >
+                    <div className="font-mono text-[10px] font-bold">{item.code}</div>
+                    <div className="font-mono text-[9px] opacity-75 mt-0.5 truncate">{item.year.split(' ')[0]}</div>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Fiche détaillée du diplôme sélectionné */}
+            <div className="page-anim bg-signal/12 border border-signal/40 rounded-[1.5rem] p-4 space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[11px] font-bold text-signal">{activeDiploma.year}</span>
+                <span className="px-2.5 py-0.5 rounded-full bg-signal text-offwhite font-mono text-[9px] uppercase font-bold">
+                  {activeDiploma.badge}
+                </span>
+              </div>
+              <h3 className="font-sans font-bold text-sm sm:text-base text-offwhite leading-snug">
+                {activeDiploma.degree}
+              </h3>
+              <div className="font-mono text-[10px] text-paper/75">{activeDiploma.school}</div>
+              <p className="text-xs text-paper/85 leading-relaxed">{activeDiploma.details}</p>
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {activeDiploma.modules.map((mod) => (
+                  <span
+                    key={mod}
+                    className="px-2.5 py-0.5 rounded-full bg-ink/70 border border-offwhite/15 font-mono text-[9.5px] text-offwhite"
+                  >
+                    {mod}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Synthèse compacte des 4 diplômes */}
+            <div className="page-anim space-y-1.5">
+              {FORMATIONS.map((item, idx) => (
+                <button
+                  key={item.code}
+                  type="button"
+                  onClick={() => setActiveDiplomaIdx(idx)}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-[1rem] border text-left transition-colors ${
+                    idx === activeDiplomaIdx
+                      ? 'bg-offwhite/12 border-signal/60'
+                      : 'bg-offwhite/4 border-offwhite/10 hover:bg-offwhite/8'
+                  }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-signal">
-                      <GraduationCap className="w-3.5 h-3.5" />
-                      {item.year}
-                    </span>
-                    <span className="px-2 py-0.5 rounded-full bg-signal/15 border border-signal/35 font-mono text-[9px] uppercase text-offwhite">
-                      {item.badge}
-                    </span>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-mono text-[10px] font-bold text-signal shrink-0 w-12">{item.code}</span>
+                    <span className="text-xs text-offwhite/90 truncate">{item.degree}</span>
                   </div>
-                  <h3 className="font-sans font-bold text-sm sm:text-base text-offwhite leading-snug">
-                    {item.degree}
-                  </h3>
-                  <div className="font-mono text-[10px] text-paper/65 mt-0.5">{item.school}</div>
-                  <p className="text-xs text-paper/75 mt-2 leading-relaxed">{item.details}</p>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {item.modules.map((mod) => (
-                      <span
-                        key={mod}
-                        className="px-2 py-0.5 rounded-full bg-offwhite/8 border border-offwhite/12 font-mono text-[9.5px] text-paper/85"
-                      >
-                        {mod}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                  <span className="font-mono text-[10px] text-paper/60 shrink-0">{item.year.split(' ')[0]}</span>
+                </button>
               ))}
             </div>
           </div>
@@ -1845,34 +2093,94 @@ export default function App() {
             </span>
           </div>
 
-          {/* Actions droite */}
-          <div className="flex items-center gap-2">
+          {/* Actions droite : Recherche, Auto-Flip, Son, Partage, Plein Écran, Mode 1/2 Pages, Sommaire, CV */}
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              title="Rechercher dans le livre (Ctrl+K)"
+              aria-label="Rechercher dans le livre"
+              className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 text-paper/90 transition-colors"
+            >
+              <Search className="w-3.5 h-3.5 text-signal" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setAutoPlay((p) => !p)}
+              title={autoPlay ? 'Arrêter la lecture automatique' : 'Mode présentation automatique (7s/page)'}
+              aria-label={autoPlay ? 'Arrêter la lecture automatique' : 'Lancer la lecture automatique'}
+              className={`inline-flex items-center gap-1 px-2.5 h-8 rounded-full border font-mono text-[10px] transition-colors ${
+                autoPlay
+                  ? 'bg-signal text-offwhite border-signal'
+                  : 'bg-offwhite/8 hover:bg-offwhite/15 border-offwhite/15 text-paper/90'
+              }`}
+            >
+              {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 text-signal" />}
+              <span className="hidden lg:inline">{autoPlay ? 'Pause' : 'Auto'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setSoundEnabled((s) => !s)}
+              title={soundEnabled ? 'Couper le son de feuilletage' : 'Activer le son de feuilletage'}
+              aria-label={soundEnabled ? 'Couper le son' : 'Activer le son'}
+              className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 text-paper/90 transition-colors"
+            >
+              {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-signal" /> : <VolumeX className="w-3.5 h-3.5 text-paper/50" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleSharePage}
+              title="Copier le lien direct vers cette page"
+              aria-label="Partager cette page"
+              className="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 text-paper/90 transition-colors"
+            >
+              {sharedToast ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Share2 className="w-3.5 h-3.5 text-signal" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              title={isFullscreen ? 'Quitter le plein écran' : 'Mode plein écran soutenance'}
+              aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
+              className="hidden md:inline-flex items-center justify-center w-8 h-8 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 text-paper/90 transition-colors"
+            >
+              {isFullscreen ? <Minimize2 className="w-3.5 h-3.5 text-signal" /> : <Maximize2 className="w-3.5 h-3.5 text-signal" />}
+            </button>
+
             {/* Toggle Double-Page / Page Unique sur desktop */}
             {isDesktop && (
               <button
                 type="button"
                 onClick={() => setViewMode((m) => (m === 'spread' ? 'single' : 'spread'))}
                 title={viewMode === 'spread' ? 'Passer en vue page unique' : 'Passer en vue livre ouvert'}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 font-mono text-[11px] text-paper/90 transition-colors"
+                className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 font-mono text-[10px] text-paper/90 transition-colors"
               >
                 {viewMode === 'spread' ? <FileText className="w-3.5 h-3.5 text-signal" /> : <BookOpen className="w-3.5 h-3.5 text-signal" />}
-                <span>{viewMode === 'spread' ? '1 Page' : '2 Pages'}</span>
+                <span className="hidden xl:inline">{viewMode === 'spread' ? '1 Page' : '2 Pages'}</span>
               </button>
             )}
 
             <button
               type="button"
               onClick={() => setTocOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 font-mono text-[11px] text-paper/90 transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 h-8 rounded-full bg-offwhite/8 hover:bg-offwhite/15 border border-offwhite/15 font-mono text-[10px] text-paper/90 transition-colors"
             >
               <List className="w-3.5 h-3.5 text-signal" />
               <span className="hidden sm:inline">Sommaire</span>
+              {bookmarks.length > 0 && (
+                <span className="px-1.5 rounded-full bg-signal text-offwhite text-[9px] font-bold">
+                  {bookmarks.length}
+                </span>
+              )}
             </button>
 
             <a
               href={CONTACT_CONFIG.cvFile}
               download={CONTACT_CONFIG.cvDownloadName}
-              className="btn-magnetic inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-signal text-offwhite text-xs font-medium shadow-md shadow-signal/30 whitespace-nowrap"
+              className="btn-magnetic inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-signal text-offwhite text-xs font-medium shadow-md shadow-signal/30 whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">CV PDF</span>
@@ -2113,9 +2421,32 @@ export default function App() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto py-4 space-y-1.5 book-scroll">
-              {BOOK_PAGES_META.map((meta) => {
+            <div className="flex items-center gap-2 pt-3">
+              <button
+                type="button"
+                onClick={() => setTocFilterBookmarks(false)}
+                className={`flex-1 py-1.5 rounded-full font-mono text-[11px] transition-colors ${
+                  !tocFilterBookmarks ? 'bg-ink text-offwhite' : 'bg-paper text-ink/70 hover:bg-paper/80'
+                }`}
+              >
+                Toutes (15)
+              </button>
+              <button
+                type="button"
+                onClick={() => setTocFilterBookmarks(true)}
+                className={`flex-1 py-1.5 rounded-full font-mono text-[11px] inline-flex items-center justify-center gap-1.5 transition-colors ${
+                  tocFilterBookmarks ? 'bg-signal text-offwhite' : 'bg-paper text-ink/70 hover:bg-paper/80'
+                }`}
+              >
+                <Bookmark className="w-3 h-3" />
+                <span>Favoris ({bookmarks.length})</span>
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto py-3 space-y-1.5 book-scroll">
+              {BOOK_PAGES_META.filter((m) => !tocFilterBookmarks || bookmarks.includes(m.num)).map((meta) => {
                 const isActive = visiblePages.includes(meta.num);
+                const isMarked = bookmarks.includes(meta.num);
                 return (
                   <button
                     key={meta.num}
@@ -2137,14 +2468,88 @@ export default function App() {
                       </div>
                       <div className="font-sans font-semibold text-xs sm:text-sm truncate">{meta.title}</div>
                     </div>
-                    <span className="font-mono text-xs font-bold shrink-0">
-                      {String(meta.num).padStart(2, '0')}
-                    </span>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {isMarked && <Bookmark className="w-3 h-3 fill-current" />}
+                      <span className="font-mono text-xs font-bold">{String(meta.num).padStart(2, '0')}</span>
+                    </div>
                   </button>
                 );
               })}
+              {tocFilterBookmarks && bookmarks.length === 0 && (
+                <div className="text-center py-8 text-xs text-ink/60 font-mono">
+                  Aucun marque-page enregistré. Cliquez sur l’icône marque-page en haut d’une page pour l’épingler.
+                </div>
+              )}
             </div>
           </aside>
+        </div>
+      )}
+
+      {/* D2. MODALE RECHERCHE RAPIDE DANS LES 15 PAGES (Ctrl+K) */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-start justify-center pt-16 px-4 no-print"
+          onClick={() => setSearchOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-label="Recherche rapide dans le livre"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-offwhite text-ink rounded-[2rem] shadow-2xl border border-ink/15 overflow-hidden"
+          >
+            <div className="flex items-center gap-3 px-5 py-3.5 border-b border-ink/10">
+              <Search className="w-4 h-4 text-signal shrink-0" />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Rechercher : DUT 2, BAC, DEF, VLAN, Merise, React, Excel..."
+                className="flex-1 bg-transparent text-sm text-ink focus:outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setSearchOpen(false)}
+                className="w-7 h-7 rounded-full bg-paper hover:bg-ink hover:text-offwhite inline-flex items-center justify-center transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="max-h-[55vh] overflow-y-auto p-3 space-y-1.5 book-scroll">
+              {searchResults.map((meta) => (
+                <button
+                  key={meta.num}
+                  type="button"
+                  onClick={() => {
+                    goToPage(meta.num);
+                    setSearchOpen(false);
+                    setSearchQuery('');
+                  }}
+                  className="w-full flex items-center justify-between gap-3 px-4 py-2.5 rounded-[1.25rem] bg-paper/70 hover:bg-signal hover:text-offwhite text-left transition-colors"
+                >
+                  <div className="min-w-0">
+                    <div className="font-mono text-[9px] uppercase opacity-70">{meta.act}</div>
+                    <div className="font-sans font-semibold text-xs sm:text-sm truncate">{meta.title}</div>
+                  </div>
+                  <span className="font-mono text-xs font-bold shrink-0">
+                    P.{String(meta.num).padStart(2, '0')}
+                  </span>
+                </button>
+              ))}
+              {searchResults.length === 0 && (
+                <div className="text-center py-6 font-mono text-xs text-ink/60">
+                  Aucune page ne correspond à « {searchQuery} ».
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Toast confirmation partage lien direct */}
+      {sharedToast && (
+        <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-offwhite border border-signal font-mono text-xs shadow-2xl no-print">
+          Lien direct vers la page {String(currentPage).padStart(2, '0')} copié !
         </div>
       )}
 

@@ -11,6 +11,32 @@ const CV_DATA = {
       'Étudiant en Licence 3 Réseaux et Systèmes Informatiques de Gestion (RSI) · Développeur Web & Créateur de Contenu Digital',
     institution: 'Institut Technolab-ISTA — Antenne de Mopti',
     baccalaureate: 'Baccalauréat TSECO (Sciences Économiques, 2024) — Lycée Hamadoun Dicko de Sévaré',
+    diplomas: [
+      {
+        code: 'LICENCE 3 RSI',
+        year: '2025 – 2027 (En cours)',
+        title: 'Licence 3 en Réseaux et Systèmes Informatiques de Gestion (RSI)',
+        school: 'Institut Technolab-ISTA — Antenne de Mopti',
+      },
+      {
+        code: 'DUT 2',
+        year: '2026',
+        title: 'Diplôme Universitaire de Technologie (DUT 2) — Réseaux et Systèmes Informatiques de Gestion (RSI)',
+        school: 'Institut Technolab-ISTA — Antenne de Mopti',
+      },
+      {
+        code: 'BAC TSECO',
+        year: '2024',
+        title: 'Baccalauréat — Série Terminale Sciences Économiques (TSECO)',
+        school: 'Lycée Hamadoun Dicko de Sévaré',
+      },
+      {
+        code: 'DEF',
+        year: '2020',
+        title: 'Diplôme d’Études Fondamentales (DEF)',
+        school: 'Enseignement Fondamental — Sévaré / Mopti, Mali',
+      },
+    ],
     location: 'Mopti / Sévaré, Mali',
     mobility: 'Mopti, Sévaré, Bamako, Télétravail',
     availability: 'Disponible immédiatement pour un stage de fin de cycle (PFE) ou un premier emploi junior',
