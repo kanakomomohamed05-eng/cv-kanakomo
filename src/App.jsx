@@ -702,7 +702,7 @@ export default function App() {
     const isBookmarked = bookmarks.includes(pageNum);
     return (
       <div
-        className={`relative h-full w-full flex flex-col justify-between p-5 sm:p-7 lg:p-8 overflow-y-auto ${
+        className={`relative h-full w-full flex flex-col justify-between p-4 sm:p-6 lg:p-7 xl:p-8 overflow-y-auto ${
           isDark
             ? 'bg-ink text-offwhite book-scroll-dark'
             : 'bg-offwhite text-ink book-scroll'
@@ -799,9 +799,9 @@ export default function App() {
             </div>
 
             {/* Centerpiece Portrait + Titre Massif */}
-            <div className="relative z-10 flex flex-col items-center text-center my-auto py-4 pl-2">
-              <div className="page-anim relative mb-5">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 border-2 border-signal bg-ink shadow-2xl shadow-signal/30">
+            <div className="relative z-10 flex flex-col items-center text-center my-auto py-2 sm:py-4 pl-2">
+              <div className="page-anim relative mb-4 sm:mb-5">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full p-1 border-2 border-signal bg-ink shadow-2xl shadow-signal/30">
                   {!imgError ? (
                     <img
                       src="/profile.jpg"
@@ -810,35 +810,35 @@ export default function App() {
                       className="w-full h-full rounded-full object-cover object-top"
                     />
                   ) : (
-                    <div className="w-full h-full rounded-full bg-paper/10 flex items-center justify-center font-sans font-bold text-3xl text-offwhite">
+                    <div className="w-full h-full rounded-full bg-paper/10 flex items-center justify-center font-sans font-bold text-2xl sm:text-3xl text-offwhite">
                       MK
                     </div>
                   )}
                 </div>
-                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-ink border border-signal/70 font-mono text-[9px] text-offwhite whitespace-nowrap">
+                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full bg-ink border border-signal/70 font-mono text-[8.5px] sm:text-[9px] text-offwhite whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot-active" />
                   DISPONIBLE STAGE PFE / EMPLOI
                 </span>
               </div>
 
-              <span className="page-anim font-mono text-[10px] sm:text-xs uppercase tracking-[0.28em] text-signal mb-2">
+              <span className="page-anim font-mono text-[9.5px] sm:text-xs uppercase tracking-[0.22em] sm:tracking-[0.28em] text-signal mb-1.5 sm:mb-2">
                 MONOGRAPHIE &amp; PORTFOLIO INTERACTIF
               </span>
-              <h1 className="page-anim font-sans font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.94] text-offwhite">
+              <h1 className="page-anim font-sans font-bold text-3xl sm:text-5xl lg:text-[3.4rem] uppercase tracking-tight leading-[0.94] text-offwhite">
                 Mohamed{' '}
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-offwhite via-paper to-signal">
                   Kanakomo
                 </span>
               </h1>
-              <p className="page-anim mt-4 font-serif italic text-lg sm:text-xl text-paper/90 max-w-md">
+              <p className="page-anim mt-3 sm:mt-4 font-serif italic text-base sm:text-xl text-paper/90 max-w-md">
                 Réseaux, Systèmes &amp; Informatique de Gestion
               </p>
-              <p className="page-anim mt-1.5 font-mono text-[11px] uppercase tracking-wider text-paper/65">
+              <p className="page-anim mt-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-paper/65">
                 Développeur Web · SQL · Créateur de Contenu Digital
               </p>
 
               {/* Stats bande */}
-              <div className="page-anim mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 rounded-full bg-offwhite/5 border border-offwhite/15 font-mono text-[10px] text-paper/85">
+              <div className="page-anim mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 px-3.5 py-1.5 sm:py-2 rounded-full bg-offwhite/5 border border-offwhite/15 font-mono text-[9.5px] sm:text-[10px] text-paper/85">
                 <span>DEF · BAC · DUT 2 · L3 RSI</span>
                 <span className="text-signal">|</span>
                 <span>5 Projets Clés</span>
@@ -966,7 +966,7 @@ export default function App() {
             </div>
 
             {/* Fiche Identité Express */}
-            <div className="page-anim grid grid-cols-2 gap-2.5 pt-1">
+            <div className="page-anim grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
               <div className="bg-paper rounded-[1.5rem] p-3.5 border border-ink/10">
                 <div className="font-mono text-[10px] uppercase text-signal font-bold">Localisation</div>
                 <div className="text-xs font-semibold text-ink mt-1">Mopti / Sévaré, Mali</div>
@@ -1172,7 +1172,7 @@ export default function App() {
               <div className="font-mono text-[10px] uppercase tracking-wider text-signal font-bold mb-3">
                 PIPELINE DE CONCEPTION MERISE → PRODUCTION
               </div>
-              <div className="grid grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {[
                   { step: '01', name: 'Analyse', desc: 'Dictionnaire & règles' },
                   { step: '02', name: 'MCD / MLD', desc: 'Entités & relations' },
@@ -1345,7 +1345,7 @@ export default function App() {
               </div>
             </div>
 
-            <div className="page-anim grid grid-cols-2 gap-2.5">
+            <div className="page-anim grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div className="bg-offwhite/5 rounded-[1.25rem] p-3.5 border border-offwhite/10">
                 <HardDrive className="w-4 h-4 text-signal mb-1.5" />
                 <div className="font-sans font-bold text-xs text-offwhite">Maintenance Préventive</div>
@@ -1461,7 +1461,7 @@ export default function App() {
             <div className="page-anim flex justify-center">
               <svg
                 viewBox="0 0 380 320"
-                className="w-full max-w-[300px] overflow-visible"
+                className="w-full max-w-[245px] sm:max-w-[290px] overflow-visible"
                 role="img"
                 aria-label="Radar des 5 compétences principales de Mohamed Kanakomo"
               >
@@ -1619,7 +1619,7 @@ export default function App() {
             </div>
 
             {/* Matrice Outils */}
-            <div className="page-anim grid grid-cols-3 gap-2 pt-1">
+            <div className="page-anim grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
               {TOOL_MATRIX.map((group) => {
                 const Icon = group.icon;
                 return (
@@ -1659,7 +1659,7 @@ export default function App() {
             </div>
 
             {/* Frise interactive des 4 diplômes */}
-            <div className="page-anim grid grid-cols-4 gap-1.5">
+            <div className="page-anim grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               {FORMATIONS.map((item, idx) => {
                 const isSelected = idx === activeDiplomaIdx;
                 return (
@@ -1956,7 +1956,7 @@ export default function App() {
                   }}
                   className="space-y-2.5"
                 >
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     <input
                       type="text"
                       required
@@ -2043,16 +2043,18 @@ export default function App() {
 
   const activeMeta = BOOK_PAGES_META[currentPage - 1];
   const isSpreadView = effectiveMode === 'spread' && visiblePages.length === 2;
+  const maxVisiblePage = visiblePages[visiblePages.length - 1];
+  const progressPct = Math.round((maxVisiblePage / TOTAL_PAGES) * 100);
   const pageLabel =
     visiblePages.length === 2
-      ? `Pages ${String(visiblePages[0]).padStart(2, '0')}–${String(visiblePages[1]).padStart(2, '0')} / ${TOTAL_PAGES}`
-      : `Page ${String(visiblePages[0]).padStart(2, '0')} / ${TOTAL_PAGES}`;
+      ? `${String(visiblePages[0]).padStart(2, '0')}–${String(visiblePages[1]).padStart(2, '0')} / ${TOTAL_PAGES}`
+      : `${String(visiblePages[0]).padStart(2, '0')} / ${TOTAL_PAGES}`;
 
   return (
     <div
       ref={rootRef}
       onWheel={handleBookWheel}
-      className="relative min-h-[100dvh] bg-[#141417] text-offwhite flex flex-col justify-between overflow-hidden select-none"
+      className="relative h-[100dvh] w-full bg-[#141417] text-offwhite flex flex-col justify-between overflow-hidden select-none"
     >
       {/* Overlay de bruit CSS global à 0.05 d'opacité */}
       <div className="noise-overlay" aria-hidden="true" />
@@ -2060,35 +2062,37 @@ export default function App() {
       {/* Halo subtil d'ambiance atelier */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(37,99,235,0.16),transparent_60%)]"
+        className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_18%,rgba(37,99,235,0.18),transparent_60%)]"
       />
 
-      {/* A. NAVBAR FLOTTANTE — Signature du Livre */}
-      <header className="relative z-30 px-4 pt-3 pb-2 flex justify-center no-print">
+      {/* A. NAVBAR FLOTTANTE — Signature Responsive Mobile / Tablette / Desktop */}
+      <header className="relative z-30 px-2.5 sm:px-4 pt-2.5 sm:pt-3 pb-1.5 flex justify-center shrink-0 no-print">
         <nav
           aria-label="Barre de contrôle du livre"
-          className="flex items-center justify-between gap-3 px-4 py-2 rounded-full bg-ink/80 backdrop-blur-xl border border-offwhite/15 shadow-2xl max-w-6xl w-full"
+          className="flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-ink/85 backdrop-blur-xl border border-offwhite/15 shadow-2xl max-w-6xl w-full"
         >
           <button
             type="button"
             onClick={() => goToPage(1)}
-            className="flex items-center gap-2.5 text-left link-lift"
+            className="flex items-center gap-2 text-left link-lift shrink-0"
           >
             <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-signal text-offwhite font-mono text-xs font-bold shrink-0">
               MK
             </span>
-            <div className="hidden sm:block leading-tight">
-              <div className="font-sans font-bold text-xs md:text-sm text-offwhite">Mohamed Kanakomo</div>
-              <div className="font-mono text-[10px] text-paper/65 uppercase">Livre Portfolio · 15 Pages</div>
+            <div className="hidden md:block leading-tight">
+              <div className="font-sans font-bold text-xs lg:text-sm text-offwhite">Mohamed Kanakomo</div>
+              <div className="font-mono text-[9.5px] text-paper/65 uppercase">Livre Portfolio · 15 Pages</div>
             </div>
           </button>
 
           {/* Indicateur central chapitre + folio */}
-          <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-offwhite/5 border border-offwhite/10">
+          <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-offwhite/6 border border-offwhite/10 min-w-0">
             <BookOpen className="w-3.5 h-3.5 text-signal shrink-0" />
-            <span className="font-mono text-[11px] font-bold text-offwhite whitespace-nowrap">{pageLabel}</span>
-            <span className="hidden md:inline text-offwhite/30">|</span>
-            <span className="hidden md:inline font-mono text-[10px] text-paper/75 truncate max-w-[200px]">
+            <span className="font-mono text-[10.5px] sm:text-[11px] font-bold text-offwhite whitespace-nowrap">
+              {pageLabel}
+            </span>
+            <span className="hidden sm:inline text-offwhite/30">|</span>
+            <span className="hidden sm:inline font-mono text-[10px] text-paper/75 truncate max-w-[140px] lg:max-w-[210px]">
               {activeMeta.short}
             </span>
           </div>
@@ -2189,17 +2193,17 @@ export default function App() {
         </nav>
       </header>
 
-      {/* B. SCÈNE 3D DU LIVRE FEUILLETABLE */}
-      <main className="relative z-20 flex-1 flex items-center justify-center px-3 sm:px-6 lg:px-10 py-2">
-        {/* Bouton Précédent flottant (Desktop) */}
+      {/* B. SCÈNE 3D DU LIVRE FEUILLETABLE — 100% ADAPTATIVE MOBILE / TABLETTE / WINDOWS */}
+      <main className="relative z-20 flex-1 min-h-0 flex items-center justify-center px-2.5 sm:px-5 lg:px-8 py-1.5 sm:py-2">
+        {/* Bouton Précédent flottant (Tablette & Desktop) */}
         <button
           type="button"
           onClick={goPrev}
           disabled={!canGoPrev}
           aria-label="Page précédente"
-          className="hidden md:inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink/80 hover:bg-signal border border-offwhite/15 text-offwhite mr-4 lg:mr-6 transition-all disabled:opacity-25 disabled:pointer-events-none btn-magnetic shrink-0 no-print"
+          className="hidden md:inline-flex items-center justify-center w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-ink/85 hover:bg-signal border border-offwhite/15 text-offwhite mr-3 lg:mr-5 transition-all disabled:opacity-25 disabled:pointer-events-none btn-magnetic shrink-0 no-print"
         >
-          <ChevronLeft className="w-6 h-6" />
+          <ChevronLeft className="w-5 h-5 lg:w-6 lg:h-6" />
         </button>
 
         {/* Conteneur 3D Perspective du Livre */}
@@ -2215,17 +2219,20 @@ export default function App() {
             if (deltaX < -45) goNext();
             else if (deltaX > 45) goPrev();
           }}
-          className={`book-stage relative w-full transition-all duration-500 ${
-            isSpreadView ? 'max-w-[1140px]' : 'max-w-[560px]'
+          className={`book-stage relative w-full h-full flex items-center justify-center transition-all duration-500 ${
+            isSpreadView ? 'max-w-[1160px] xl:max-w-[1240px]' : 'max-w-[620px]'
           }`}
         >
-          <div
-            className={`book-shell relative rounded-[1.75rem] sm:rounded-[2.25rem] overflow-hidden bg-ink flex ${
-              isSpreadView
-                ? 'h-[calc(100dvh-168px)] min-h-[540px] max-h-[760px]'
-                : 'h-[calc(100dvh-172px)] min-h-[520px] max-h-[760px]'
-            }`}
-          >
+          <div className="book-shell relative w-full h-full max-h-[780px] rounded-[1.5rem] sm:rounded-[2rem] lg:rounded-[2.25rem] overflow-hidden bg-ink flex flex-col">
+            {/* Barre de progression fine en haut du livre */}
+            <div className="h-[3px] w-full bg-offwhite/10 shrink-0 no-print" aria-hidden="true">
+              <div
+                className="h-full bg-signal transition-all duration-500 ease-out"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+
+            <div className="relative flex-1 min-h-0 flex">
             {/* Tranche de pages empilées à gauche (quand le livre est ouvert) */}
             {isSpreadView && (
               <div
@@ -2320,41 +2327,44 @@ export default function App() {
             {canGoNext && (
               <div
                 aria-hidden="true"
-                className="paper-edge-right w-2 sm:w-2.5 shrink-0 border-l border-ink/20 opacity-90"
+                className="paper-edge-right w-1.5 sm:w-2.5 shrink-0 border-l border-ink/20 opacity-90"
               />
             )}
+            </div>
           </div>
         </div>
 
-        {/* Bouton Suivant flottant (Desktop) */}
+        {/* Bouton Suivant flottant (Tablette & Desktop) */}
         <button
           type="button"
           onClick={goNext}
           disabled={!canGoNext}
           aria-label="Page suivante"
-          className="hidden md:inline-flex items-center justify-center w-12 h-12 rounded-full bg-ink/80 hover:bg-signal border border-offwhite/15 text-offwhite ml-4 lg:ml-6 transition-all disabled:opacity-25 disabled:pointer-events-none btn-magnetic shrink-0 no-print"
+          className="hidden md:inline-flex items-center justify-center w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-ink/85 hover:bg-signal border border-offwhite/15 text-offwhite ml-3 lg:ml-5 transition-all disabled:opacity-25 disabled:pointer-events-none btn-magnetic shrink-0 no-print"
         >
-          <ChevronRight className="w-6 h-6" />
+          <ChevronRight className="w-5 h-5 lg:w-6 lg:h-6" />
         </button>
       </main>
 
-      {/* C. BARRE DE FEUILLETAGE BASSE — 15 PAGES INTERACTIVES */}
-      <footer className="relative z-30 px-4 pb-3 pt-1 flex flex-col items-center gap-2 no-print">
-        <div className="max-w-4xl w-full flex items-center justify-between gap-3 px-4 py-2 rounded-full bg-ink/80 backdrop-blur-xl border border-offwhite/12">
+      {/* C. BARRE DE FEUILLETAGE BASSE — 15 PAGES + ASSISTANT IA INTÉGRÉ (ZÉRO CHEVAUCHEMENT) */}
+      <footer className="relative z-30 px-2.5 sm:px-4 pb-safe pt-1 flex flex-col items-center gap-1.5 shrink-0 no-print">
+        <div className="max-w-5xl w-full flex items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-ink/85 backdrop-blur-xl border border-offwhite/12 shadow-xl">
           <button
             type="button"
             onClick={goPrev}
             disabled={!canGoPrev}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-offwhite/8 hover:bg-signal text-offwhite font-mono text-[11px] transition-colors disabled:opacity-30"
+            aria-label="Page précédente"
+            className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-offwhite/8 hover:bg-signal text-offwhite font-mono text-[11px] transition-colors disabled:opacity-30 shrink-0"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Préc.</span>
           </button>
 
-          {/* 15 pastilles de pages cliquables */}
-          <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto py-0.5">
+          {/* 15 pastilles de pages cliquables (scroll horizontal fluide sur petit écran) */}
+          <div className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-0.5 min-w-0">
             {BOOK_PAGES_META.map((meta) => {
               const isVisible = visiblePages.includes(meta.num);
+              const isMarked = bookmarks.includes(meta.num);
               return (
                 <button
                   key={meta.num}
@@ -2362,33 +2372,54 @@ export default function App() {
                   onClick={() => goToPage(meta.num)}
                   title={`Page ${String(meta.num).padStart(2, '0')} — ${meta.title}`}
                   aria-label={`Aller à la page ${meta.num}`}
-                  className={`h-6 min-w-[22px] sm:min-w-[26px] px-1 rounded-full font-mono text-[10px] transition-all ${
+                  className={`relative h-6 min-w-[24px] sm:min-w-[26px] px-1 rounded-full font-mono text-[10px] transition-all shrink-0 ${
                     isVisible
                       ? 'bg-signal text-offwhite font-bold shadow-md shadow-signal/40 scale-105'
                       : 'bg-offwhite/8 text-paper/65 hover:bg-offwhite/20 hover:text-offwhite'
                   }`}
                 >
                   {String(meta.num).padStart(2, '0')}
+                  {isMarked && !isVisible && (
+                    <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-signal" />
+                  )}
                 </button>
               );
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={goNext}
-            disabled={!canGoNext}
-            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-offwhite/8 hover:bg-signal text-offwhite font-mono text-[11px] transition-colors disabled:opacity-30"
-          >
-            <span className="hidden sm:inline">Suiv.</span>
-            <ChevronRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={goNext}
+              disabled={!canGoNext}
+              aria-label="Page suivante"
+              className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full bg-offwhite/8 hover:bg-signal text-offwhite font-mono text-[11px] transition-colors disabled:opacity-30"
+            >
+              <span className="hidden sm:inline">Suiv.</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setChatOpen((prev) => !prev)}
+              aria-expanded={chatOpen}
+              title="Ouvrir l'Assistant CV IA"
+              className={`btn-magnetic inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border font-mono text-[11px] transition-colors ${
+                chatOpen
+                  ? 'bg-signal text-offwhite border-signal'
+                  : 'bg-offwhite/10 hover:bg-signal text-offwhite border-signal/60'
+              }`}
+            >
+              <Bot className="w-3.5 h-3.5" />
+              <span className="hidden md:inline">{chatOpen ? 'Fermer IA' : 'IA'}</span>
+            </button>
+          </div>
         </div>
 
-        <div className="hidden sm:flex items-center gap-3 font-mono text-[10px] text-paper/45">
+        <div className="hidden lg:flex items-center gap-3 font-mono text-[10px] text-paper/45">
           <span className="inline-flex items-center gap-1">
             <Compass className="w-3 h-3 text-signal" />
-            Molette, flèches ← → ou glisser pour feuilleter les 15 pages
+            Molette, flèches ← →, glisser ou Ctrl+K pour explorer les 15 pages
           </span>
         </div>
       </footer>
@@ -2418,6 +2449,34 @@ export default function App() {
                 className="w-9 h-9 rounded-full bg-paper hover:bg-ink hover:text-offwhite inline-flex items-center justify-center transition-colors"
               >
                 <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Outils rapides accessibles sur mobile dans le tiroir Sommaire */}
+            <div className="flex sm:hidden items-center justify-between gap-2 pt-3">
+              <button
+                type="button"
+                onClick={() => setSoundEnabled((s) => !s)}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-paper text-ink font-mono text-[10px]"
+              >
+                {soundEnabled ? <Volume2 className="w-3.5 h-3.5 text-signal" /> : <VolumeX className="w-3.5 h-3.5" />}
+                <span>{soundEnabled ? 'Son ON' : 'Son OFF'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={handleSharePage}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-paper text-ink font-mono text-[10px]"
+              >
+                <Share2 className="w-3.5 h-3.5 text-signal" />
+                <span>Partager</span>
+              </button>
+              <button
+                type="button"
+                onClick={toggleFullscreen}
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-full bg-paper text-ink font-mono text-[10px]"
+              >
+                <Maximize2 className="w-3.5 h-3.5 text-signal" />
+                <span>Plein écran</span>
               </button>
             </div>
 
@@ -2553,12 +2612,12 @@ export default function App() {
         </div>
       )}
 
-      {/* E. ASSISTANT IA SOUTENANCE (Vercel AI SDK + AI Gateway) */}
-      <div className="fixed bottom-16 right-4 z-40 no-print flex flex-col items-end gap-3">
-        {chatOpen && (
+      {/* E. PANNEAU ASSISTANT IA SOUTENANCE (ouvert depuis la barre de contrôle) */}
+      {chatOpen && (
+        <div className="fixed bottom-16 right-3 sm:right-5 z-40 no-print">
           <section
             aria-label="Assistant IA du CV de Mohamed Kanakomo"
-            className="w-[calc(100vw-2rem)] sm:w-[390px] max-h-[72vh] flex flex-col bg-offwhite text-ink border border-ink/15 rounded-[2rem] shadow-2xl overflow-hidden"
+            className="w-[calc(100vw-1.5rem)] sm:w-[390px] max-h-[70dvh] flex flex-col bg-offwhite text-ink border border-ink/15 rounded-[2rem] shadow-2xl overflow-hidden"
           >
             <div className="bg-ink text-offwhite px-5 py-3.5 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
@@ -2721,20 +2780,8 @@ export default function App() {
               </button>
             </form>
           </section>
-        )}
-
-        <button
-          type="button"
-          onClick={() => setChatOpen((prev) => !prev)}
-          aria-expanded={chatOpen}
-          className="btn-magnetic inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink/90 text-offwhite border border-signal/70 shadow-2xl text-xs font-medium"
-        >
-          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-signal text-offwhite">
-            <Bot className="w-3 h-3" />
-          </span>
-          <span className="hidden sm:inline">{chatOpen ? 'Fermer IA' : 'Assistant IA'}</span>
-        </button>
-      </div>
+        </div>
+      )}
     </div>
   );
 }

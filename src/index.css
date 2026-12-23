@@ -230,6 +230,12 @@
 }
 
 /* Custom thin scrollbar inside pages when viewport is short */
+.book-scroll,
+.book-scroll-dark {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
 .book-scroll::-webkit-scrollbar {
   width: 5px;
 }
@@ -252,8 +258,23 @@
 }
 
 .book-scroll-dark::-webkit-scrollbar-thumb {
-  background: rgba(245, 243, 238, 0.2);
+  background: rgba(245, 243, 238, 0.22);
   border-radius: 999px;
+}
+
+/* Hide horizontal scrollbar on mobile page number strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe-area bottom padding for iOS / Android gesture bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
 /* Clean print formatting */
