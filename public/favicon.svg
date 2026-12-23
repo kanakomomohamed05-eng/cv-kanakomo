@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181920" />
+      <stop offset="100%" stop-color="#0B0B0F" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="100%" stop-color="#1D4ED8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer rounded square badge -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bgGrad)" />
+
+  <!-- Subtle architectural border -->
+  <rect x="30" y="30" width="452" height="452" rx="98" fill="none" stroke="url(#blueGrad)" stroke-width="10" stroke-opacity="0.9" />
+
+  <!-- Signal Blue spine accent bar on left -->
+  <rect x="64" y="112" width="16" height="288" rx="8" fill="url(#blueGrad)" />
+
+  <!-- Geometric M letter -->
+  <path
+    d="M112 352V160h38l52 100 52-100h38v192h-36V228l-42 78h-24l-42-78v124h-36z"
+    fill="#F5F3EE"
+  />
+
+  <!-- Geometric K letter in Signal Blue -->
+  <path
+    d="M316 160h36v78l52-78h40l-58 88 62 104h-42l-44-76-10 14v62h-36V160z"
+    fill="url(#blueGrad)"
+  />
+
+  <!-- Network signal node dot (top right) -->
+  <circle cx="430" cy="86" r="16" fill="#2563EB" />
+  <circle cx="430" cy="86" r="7" fill="#F5F3EE" />
+</svg>

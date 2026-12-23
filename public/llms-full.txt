@@ -1,0 +1,63 @@
+# Mohamed Kanakomo — Dossier Complet CV & Soutenance Licence 3 RSI
+
+URL officielle : https://www.cv-mohamedkanakomo.com
+CV PDF téléchargeable : https://www.cv-mohamedkanakomo.com/CV_Mohamed_Kanakomo.pdf
+E-mail : mohamed.kanakomo@outlook.com
+GitHub : https://github.com/kanakomomohamed05-eng
+Localisation : Mopti / Sévaré, Mali
+Mobilité : Mopti, Sévaré, Bamako, Télétravail
+Disponibilité : Immédiate (Stage PFE Licence 3 RSI ou Emploi Junior)
+
+---
+
+## 1. Synthèse du Profil
+Mohamed Kanakomo associe une double culture rare : une solide formation en sciences économiques et gestion (Baccalauréat TSECO) et une spécialisation technique complète en Réseaux, Systèmes et Informatique de Gestion (DUT 2 & Licence 3 RSI à l'Institut Technolab-ISTA de Mopti), complétée par le développement web moderne et la création de contenu pédagogique digital.
+
+---
+
+## 2. Diplômes & Formation Académique
+1. **Licence 3 en Réseaux et Systèmes Informatiques de Gestion (RSI)** — 2025–2027 (En cours)
+   - Établissement : Institut Technolab-ISTA, Antenne de Mopti
+   - Modules clés : Administration Réseaux & TCP/IP, Systèmes Windows/Linux, Génie Logiciel & Merise, SGBD & SQL, Développement Web, Systèmes d'Information de Gestion.
+2. **Diplôme Universitaire de Technologie (DUT 2) — Option RSI** — 2026
+   - Établissement : Institut Technolab-ISTA, Antenne de Mopti
+   - Modules clés : VLAN & Routage, Administration Systèmes, Algorithmique & PHP, SGBD MySQL, Gestion SI.
+3. **Baccalauréat — Terminale Sciences Économiques (TSECO)** — 2024
+   - Établissement : Lycée Hamadoun Dicko de Sévaré
+   - Modules clés : Comptabilité Générale, Économie d'Entreprise, Mathématiques Appliquées, Analyse Quantitative.
+4. **Diplôme d'Études Fondamentales (DEF)** — 2020
+   - Enseignement Fondamental — Sévaré / Mopti, Mali.
+
+---
+
+## 3. Expériences Pratiques & Projets de Soutenance
+1. **Architecture Réseau d'Entreprise & Services d'Infrastructure (2025 – Présent)**
+   - Plan d'adressage IPv4 (VLSM), segmentation VLAN 802.1Q (Direction, Comptabilité, Exploitation, IT), routage inter-VLAN, déploiement DHCP/DNS/HTTP sous Cisco Packet Tracer.
+2. **Conception d'Application Web de Gestion & Base de Données (2025 – Présent)**
+   - Modélisation Merise complète (MCD, MLD, MPD), base relationnelle MySQL, interface CRUD responsive sécurisée en PHP/PDO, HTML5, CSS3, JavaScript.
+3. **Développeur Web Front-End & Outils de Pilotage Excel (2024 – Présent)**
+   - Applications web modernes React 19, Tailwind CSS, GSAP 3 (dont ce livre-portfolio 3D déployé sur Vercel) et classeurs Excel automatisés (TCD, formules avancées, KPI).
+4. **Administration Systèmes, Virtualisation & Maintenance IT (2024 – 2025)**
+   - Windows 10/11, bases Windows Server, Linux Ubuntu/Debian, VirtualBox/VMware, diagnostic matériel/logiciel, sauvegarde et support N1/N2.
+5. **Créateur de Contenu Digital & Vulgarisateur Tech (2023 – Présent)**
+   - Scénarisation, tournage, montage vidéo et design graphique de contenus pédagogiques sur l'informatique pratique et la bureautique.
+
+---
+
+## 4. Compétences Techniques (5 Axes)
+- **Réseaux & TCP/IP (86 %)** : IPv4/VLSM, VLAN 802.1Q, Routage inter-VLAN, Cisco Packet Tracer, DHCP/DNS.
+- **Systèmes Linux & Windows (82 %)** : Windows 10/11, bases Windows Server, Ubuntu/Debian, VirtualBox/VMware, CLI, Maintenance PC.
+- **Développement Web & SQL (85 %)** : HTML5, CSS3, JavaScript, React 19, Tailwind CSS, GSAP 3, PHP/PDO, MySQL, Merise, Git/GitHub.
+- **Gestion & Bureautique (92 %)** : Excel avancé (TCD, formules, KPI), Word, PowerPoint, Comptabilité & Économie TSECO.
+- **Création Digitale (88 %)** : Montage vidéo, design social media, vulgarisation informatique, outils IA.
+
+---
+
+## 5. Langues & Postes Ciblés
+- **Langues** : Français (Courant / Académique), Bambara & langues locales (Natif), Anglais technique (Intermédiaire IT & Docs).
+- **Postes ciblés** :
+  - Stagiaire PFE — Réseaux & Systèmes (RSI)
+  - Développeur Web & SQL Junior
+  - Technicien Support IT & Maintenance
+  - Assistant Informatique de Gestion & Data
+  - Chargé de Contenu & Communication Digitale

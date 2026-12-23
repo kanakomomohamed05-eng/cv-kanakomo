@@ -1,0 +1,38 @@
+# Robots.txt — Mohamed Kanakomo (CV & Portfolio Licence 3 RSI)
+# Autorise les moteurs de recherche classiques (Google, Bing) et les moteurs IA (GEO)
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://www.cv-mohamedkanakomo.com/sitemap.xml
+# Index structuré pour les moteurs de recherche IA (GEO) :
+# https://www.cv-mohamedkanakomo.com/llms.txt
+# https://www.cv-mohamedkanakomo.com/llms-full.txt

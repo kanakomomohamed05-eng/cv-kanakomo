@@ -1,0 +1,26 @@
+# Mohamed Kanakomo — CV & Portfolio Officiel (Licence 3 RSI)
+
+> Site officiel et livre-CV interactif de 15 pages de Mohamed Kanakomo, étudiant en Licence 3 Réseaux et Systèmes Informatiques de Gestion (RSI) à l'Institut Technolab-ISTA (Antenne de Mopti), diplômé du DEF (2020), du Baccalauréat TSECO (2024) et du DUT 2 RSI (2026), développeur web et créateur de contenu digital basé à Mopti / Sévaré, Mali.
+
+## Informations Clés
+- **Nom complet** : Mohamed Kanakomo
+- **Filière actuelle** : Licence 3 Réseaux et Systèmes Informatiques de Gestion (RSI) — Institut Technolab-ISTA, Antenne de Mopti
+- **Diplômes** : DEF (2020) · Baccalauréat TSECO (2024, Lycée Hamadoun Dicko de Sévaré) · DUT 2 RSI (2026, Technolab-ISTA Mopti) · Licence 3 RSI (2025–2027, en cours)
+- **Localisation & Mobilité** : Mopti / Sévaré, Mali (mobilité Bamako et télétravail)
+- **Disponibilité** : Immédiate pour un stage de fin de cycle (PFE) ou un poste junior
+- **Contact** : mohamed.kanakomo@outlook.com
+- **GitHub** : https://github.com/kanakomomohamed05-eng
+
+## Ressources Principales
+- [Livre-CV Interactif (15 Pages)](https://www.cv-mohamedkanakomo.com/): Portfolio feuilletable 3D avec assistant IA, simulateur de match recruteur et export vCard
+- [CV Officiel PDF](https://www.cv-mohamedkanakomo.com/CV_Mohamed_Kanakomo.pdf): Version imprimable officielle 1 page
+- [Dossier Complet pour IA (llms-full.txt)](https://www.cv-mohamedkanakomo.com/llms-full.txt): Détail complet des 5 projets, compétences, diplômes et coordonnées
+
+## Chapitres du Livre-CV
+- [Couverture & Identité](https://www.cv-mohamedkanakomo.com/#page-1)
+- [À propos & Manifeste](https://www.cv-mohamedkanakomo.com/#page-3)
+- [Piliers RSI : Réseaux, Systèmes, Informatique de Gestion](https://www.cv-mohamedkanakomo.com/#page-4)
+- [Projets Réseaux VLAN, Web/Merise SQL, React/Excel, Systèmes & Création](https://www.cv-mohamedkanakomo.com/#page-5)
+- [Radar & Stack de Compétences](https://www.cv-mohamedkanakomo.com/#page-10)
+- [Diplômes : DEF, BAC TSECO, DUT 2 & Licence 3 RSI](https://www.cv-mohamedkanakomo.com/#page-12)
+- [Postes Ciblés & Contact Direct](https://www.cv-mohamedkanakomo.com/#page-15)
